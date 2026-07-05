@@ -10,6 +10,9 @@ Open `index.html` directly in a browser.
 
 No install step is needed.
 
+If you are new to HTML and JavaScript, read `EXPLANATION.md` after opening the
+page. It explains the structure, styles, and script in beginner terms.
+
 ## What To Notice
 
 - JavaScript is attached directly to HTML with `onclick` attributes.
@@ -27,4 +30,3 @@ At this stage, JavaScript is not yet an application architecture. It is a browse
 Inline JavaScript mixes structure and behavior in the same file. As interactions grow, the HTML becomes harder to read and the JavaScript becomes harder to organize.
 
 The next phase introduces DOM events and moves toward a cleaner separation between markup and behavior.
-
