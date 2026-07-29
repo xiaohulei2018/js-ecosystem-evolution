@@ -769,4 +769,3 @@ But it has limits:
 
 That pain motivates the next phase: connecting JavaScript to the page with DOM
 events instead of inline `onclick` attributes.
-
