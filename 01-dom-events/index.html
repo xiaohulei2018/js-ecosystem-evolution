@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>01 DOM Events</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.5;
+        color: #1f2937;
+        background: #f6f7f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      .panel {
+        border: 1px solid #d5d8df;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      }
+
+      .task-form {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        border: 1px solid #aeb6c3;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font: inherit;
+      }
+
+      button {
+        border: 1px solid #aeb6c3;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #111827;
+        padding: 10px 14px;
+        font: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      button:hover {
+        background: #eef2f7;
+      }
+
+      .task-input {
+        flex: 1;
+      }
+
+      .status {
+        min-height: 28px;
+        color: #4b5563;
+      }
+
+      .tasks {
+        list-style: none;
+        margin: 20px 0;
+        padding: 0;
+      }
+
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid #e5e7eb;
+        padding: 12px 0;
+      }
+
+      .task:first-child {
+        border-top: 0;
+      }
+
+      .task span {
+        flex: 1;
+      }
+
+      .task.done span {
+        color: #6b7280;
+        text-decoration: line-through;
+      }
+
+      .summary {
+        border-left: 4px solid #2f6fed;
+        background: #f3f7ff;
+        padding: 16px;
+      }
+
+      .note {
+        margin-top: 20px;
+        color: #4b5563;
+        font-size: 0.95rem;
+      }
+
+      code {
+        background: #edf0f4;
+        border-radius: 4px;
+        padding: 2px 4px;
+      }
+
+      @media (max-width: 560px) {
+        .task-form {
+          display: block;
+        }
+
+        .task-form button {
+          margin-top: 12px;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>DOM Events</h1>
+      <p>
+        This page keeps the HTML focused on structure and uses JavaScript to
+        find elements, listen for events, and update the DOM.
+      </p>
+
+      <section class="panel">
+        <h2>Small Task List</h2>
+        <p>
+          Add tasks, mark them complete, and clear finished tasks. Notice that
+          the buttons do not use inline <code>onclick</code> attributes.
+        </p>
+
+        <form class="task-form" id="task-form">
+          <div class="task-input">
+            <label for="task-text">New task</label>
+            <input
+              id="task-text"
+              name="task-text"
+              type="text"
+              autocomplete="off"
+              placeholder="Read the next phase"
+            >
+          </div>
+          <button type="submit">Add task</button>
+        </form>
+
+        <p class="status" id="status">Add a task to begin.</p>
+
+        <ul class="tasks" id="task-list">
+          <li class="task">
+            <span>Open this file in a browser</span>
+            <button type="button">Mark done</button>
+          </li>
+        </ul>
+
+        <div class="summary">
+          <strong>Summary:</strong>
+          <p id="summary-text">1 task, 0 complete.</p>
+          <button type="button" id="clear-completed">Clear completed</button>
+        </div>
+
+        <p class="note">
+          Open the source and look for <code>querySelector</code>,
+          <code>addEventListener</code>, and <code>createElement</code>.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      var taskForm = document.querySelector("#task-form");
+      var taskInput = document.querySelector("#task-text");
+      var taskList = document.querySelector("#task-list");
+      var statusText = document.querySelector("#status");
+      var summaryText = document.querySelector("#summary-text");
+      var clearCompletedButton = document.querySelector("#clear-completed");
+
+      taskForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var taskText = taskInput.value.trim();
+
+        if (taskText === "") {
+          statusText.textContent = "Type a task before adding it.";
+          taskInput.focus();
+          return;
+        }
+
+        addTask(taskText);
+        taskInput.value = "";
+        taskInput.focus();
+        statusText.textContent = "Added: " + taskText;
+        updateSummary();
+      });
+
+      taskList.addEventListener("click", function (event) {
+        if (event.target.tagName !== "BUTTON") {
+          return;
+        }
+
+        var taskItem = event.target.closest(".task");
+        taskItem.classList.toggle("done");
+
+        if (taskItem.classList.contains("done")) {
+          event.target.textContent = "Mark active";
+          statusText.textContent = "Marked a task complete.";
+        } else {
+          event.target.textContent = "Mark done";
+          statusText.textContent = "Moved a task back to active.";
+        }
+
+        updateSummary();
+      });
+
+      clearCompletedButton.addEventListener("click", function () {
+        var completedTasks = taskList.querySelectorAll(".done");
+
+        completedTasks.forEach(function (task) {
+          task.remove();
+        });
+
+        statusText.textContent =
+          "Cleared " + completedTasks.length + " completed task(s).";
+        updateSummary();
+      });
+
+      function addTask(text) {
+        var item = document.createElement("li");
+        var label = document.createElement("span");
+        var button = document.createElement("button");
+
+        item.className = "task";
+        label.textContent = text;
+        button.type = "button";
+        button.textContent = "Mark done";
+
+        item.appendChild(label);
+        item.appendChild(button);
+        taskList.appendChild(item);
+      }
+
+      function updateSummary() {
+        var totalTasks = taskList.querySelectorAll(".task").length;
+        var completedTasks = taskList.querySelectorAll(".done").length;
+        var taskWord = totalTasks === 1 ? "task" : "tasks";
+
+        summaryText.textContent =
+          totalTasks + " " + taskWord + ", " + completedTasks + " complete.";
+      }
+    </script>
+  </body>
+</html>
