@@ -20,7 +20,134 @@ In phase 00, the button itself said what JavaScript to run:
 In this phase, the HTML no longer contains JavaScript instructions. The script
 finds elements and attaches event listeners from JavaScript instead.
 
-## 1. The DOM
+## 1. Opening The File Or Serving It Locally
+
+For this phase, you can open `index.html` directly in your browser. That means
+the browser reads the file from your computer and the address may start with
+`file://`.
+
+You can also use a tiny local static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Run that command from the repo root. Then open this address:
+
+```text
+http://localhost:8000/01-dom-events/
+```
+
+`localhost` means "this same computer." Port `8000` is just the numbered door
+where the Python server is listening.
+
+The folder where you run the command becomes the server's public folder. If you
+run the command from the repo root, the server can deliver files from this repo.
+
+For example:
+
+```text
+http://localhost:8000/README.md
+```
+
+maps to:
+
+```text
+README.md
+```
+
+And:
+
+```text
+http://localhost:8000/01-dom-events/
+```
+
+maps to:
+
+```text
+01-dom-events/index.html
+```
+
+That mapping is why people say the server "serves files from the current
+folder."
+
+The server does not run the HTML like Python runs a `.py` file. It only reads
+the matching file and sends it to the browser when the browser asks for it.
+
+The flow looks like this:
+
+```text
+Browser asks for /01-dom-events/
+Python finds 01-dom-events/index.html
+Python sends the file back
+Browser parses the HTML
+Browser applies the CSS
+Browser runs the JavaScript
+```
+
+So the mental model is:
+
+```text
+Static server = file delivery
+Browser = HTML, CSS, and JavaScript runtime
+```
+
+If you open this address:
+
+```text
+http://localhost:8000/
+```
+
+Python looks for this file in the repo root:
+
+```text
+index.html
+```
+
+This repo root does not have an `index.html`, so Python shows a generated page
+called "Directory listing for /" instead. That page is a simple clickable list
+of the files and folders being served.
+
+The default behavior is:
+
+```text
+Folder has index.html -> serve that page
+Folder has no index.html -> show a directory listing
+```
+
+That directory listing is useful while learning locally because you can click
+into phase folders. It is not something you would usually expose on a public
+production website unless you wanted people to browse files.
+
+This phase does not need a backend server. The local server is just a convenient
+way to view local files through an `http://localhost` address. Later browser
+features and development tools often expect that shape, so it is useful to see
+it early.
+
+The bigger web picture is:
+
+```text
+Browser requests a resource
+Server responds with a resource
+Browser renders or runs what it received
+```
+
+A static server keeps that simple:
+
+```text
+URL -> existing file
+```
+
+A dynamic backend server is different:
+
+```text
+URL -> server code runs -> custom response
+```
+
+That dynamic backend world comes later. In this chapter, the Python server is
+only a small local file-delivery helper.
+
+## 2. The DOM
 
 DOM means Document Object Model.
 
@@ -49,7 +176,7 @@ ul#task-list
 
 When JavaScript changes those nodes, the visible page changes too.
 
-## 2. HTML Describes The Interface
+## 3. HTML Describes The Interface
 
 The task form starts like this:
 
@@ -75,7 +202,7 @@ what JavaScript function should run.
 
 That separation is the main step forward in this phase.
 
-## 3. Finding Elements With `querySelector`
+## 4. Finding Elements With `querySelector`
 
 The script begins by finding the page elements it needs:
 
@@ -107,7 +234,7 @@ Find the element with id="task-form".
 This is similar to `getElementById`, but it uses the same selector language you
 see in CSS.
 
-## 4. Listening For A Form Submit
+## 5. Listening For A Form Submit
 
 This code connects JavaScript to the form:
 
@@ -130,7 +257,7 @@ clicking the Add task button or pressing Enter in the input.
 The function receives an `event` object. That object contains information about
 what just happened.
 
-## 5. Why `preventDefault` Is Needed
+## 6. Why `preventDefault` Is Needed
 
 Forms have old built-in browser behavior. By default, submitting a form tries to
 send the form data and reload or navigate the page.
@@ -151,7 +278,7 @@ Do not reload the page.
 
 This is a common early frontend pattern.
 
-## 6. Reading Input Values
+## 7. Reading Input Values
 
 The text input is stored in `taskInput`.
 
@@ -177,7 +304,7 @@ if (taskText === "") {
 
 `return` exits the function early so no empty task gets added.
 
-## 7. Creating DOM Elements
+## 8. Creating DOM Elements
 
 When the user adds a real task, the script calls:
 
@@ -223,7 +350,7 @@ Put the list item inside the task list.
 
 After the final `appendChild`, the new task appears on the page.
 
-## 8. Listening For Clicks On The List
+## 9. Listening For Clicks On The List
 
 The task buttons are handled with one listener on the whole list:
 
@@ -261,7 +388,7 @@ Starting from the clicked button, walk upward until finding an element with
 class="task".
 ```
 
-## 9. Changing Classes
+## 10. Changing Classes
 
 This line toggles whether the task is complete:
 
@@ -296,7 +423,7 @@ JavaScript changes state by changing a class.
 CSS decides how that state looks.
 ```
 
-## 10. Updating Text In The DOM
+## 11. Updating Text In The DOM
 
 The page has a summary area:
 
@@ -323,7 +450,7 @@ function updateSummary() {
 
 The final line replaces the old summary text with new text.
 
-## 11. Removing Elements
+## 12. Removing Elements
 
 The Clear completed button uses this code:
 
@@ -341,7 +468,7 @@ completedTasks.forEach(function (task) {
 
 `task.remove()` removes that task from the DOM, so it disappears from the page.
 
-## 12. The Tradeoff
+## 13. The Tradeoff
 
 This phase is cleaner than inline JavaScript because the HTML does not directly
 call JavaScript functions anymore.

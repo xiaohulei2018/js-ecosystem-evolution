@@ -14,6 +14,28 @@ Open `index.html` directly in a browser.
 
 No install step is needed.
 
+You can also serve the repo with Python's tiny static file server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Run that command from the repo root. The repo root becomes the server's public
+folder, so browser URL paths map to files inside this folder. Then open:
+
+```text
+http://localhost:8000/01-dom-events/
+```
+
+This is optional for this phase. A static server only delivers existing files,
+such as HTML, CSS, JavaScript, and images. It does not run the app logic. The
+browser is still the thing that parses the HTML, applies the CSS, and runs the
+JavaScript.
+
+If you open `http://localhost:8000/` and see a "Directory listing for /" page,
+that is Python's default file browser for the folder being served. Visit
+`/01-dom-events/` to load this phase's `index.html` page.
+
 If you are new to DOM events, read `EXPLANATION.md` after opening the page. It
 walks through the exact files and ideas in beginner terms.
 
