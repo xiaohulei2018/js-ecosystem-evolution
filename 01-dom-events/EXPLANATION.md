@@ -20,6 +20,60 @@ In phase 00, the button itself said what JavaScript to run:
 In this phase, the HTML no longer contains JavaScript instructions. The script
 finds elements and attaches event listeners from JavaScript instead.
 
+That distinction matters:
+
+```text
+DOM = the browser's live object tree for the page
+DOM event = something that happens to that tree, such as a click or form submit
+```
+
+The browser owns the DOM. Your `index.html` file is source text on disk. After
+the browser reads that file, it builds a live page tree in memory. JavaScript
+talks to that browser-owned tree through `document`, `querySelector`,
+`textContent`, `classList`, and other DOM APIs.
+
+If you know Python, it is reasonable to compare the DOM to an in-memory data
+structure. It is not shaped like a dictionary, though. A dictionary is usually
+key/value data:
+
+```python
+person = {
+    "name": "Ada",
+    "age": 36
+}
+```
+
+The DOM is closer to a tree:
+
+```text
+document
+  html
+    body
+      main
+        h1
+        p#status
+        ul#task-list
+          li.task
+            span
+            button
+```
+
+Each item in that tree is an object with properties such as `textContent`,
+`className`, `children`, and `parentElement`.
+
+Changing a normal in-memory data structure changes data. Changing the DOM also
+changes data, but the browser uses that data to update the visible page.
+
+Phase 00 already touched the DOM with code like:
+
+```js
+document.getElementById("message").textContent = "New text";
+```
+
+The new idea in this phase is not "the DOM exists." The new idea is that
+JavaScript can listen for DOM events with `addEventListener` and respond without
+putting JavaScript function calls directly in the HTML.
+
 ## 1. Opening The File Or Serving It Locally
 
 For this phase, you can open `index.html` directly in your browser. That means
@@ -175,6 +229,18 @@ ul#task-list
 ```
 
 When JavaScript changes those nodes, the visible page changes too.
+
+The DOM is created by the browser after it reads the HTML file. It is not a
+separate file you write by hand, and it is not stored back into the `.html` file
+when JavaScript changes the page.
+
+Keep these pieces separate:
+
+```text
+HTML file = source text on disk
+DOM = live page tree inside the browser
+DOM APIs = JavaScript tools for reading and changing that tree
+```
 
 ## 3. HTML Describes The Interface
 

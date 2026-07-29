@@ -8,6 +8,21 @@ framework. The browser loads `index.html`, builds the DOM, and then JavaScript
 uses browser APIs to find elements, listen for events, and update what appears
 on the page.
 
+The DOM is the browser's live object tree for the page. The browser creates and
+owns it after reading the HTML file. JavaScript can ask the browser for DOM
+objects and change them, but those changes update the live page in memory, not
+the original `.html` file on disk.
+
+It is fair to think of the DOM as a browser-owned in-memory data structure. It
+is not shaped like a Python dictionary; it is closer to a tree of objects. The
+special part is that when JavaScript changes this tree, the browser updates what
+the user sees.
+
+This is not the first phase where the DOM exists. Phase 00 already used the DOM
+when it called `document.getElementById` and changed `textContent`. The new
+focus in this phase is DOM events: JavaScript registers event listeners with
+`addEventListener` instead of relying on inline HTML attributes like `onclick`.
+
 ## Run It
 
 Open `index.html` directly in a browser.
@@ -58,6 +73,11 @@ tree when state changes.
 
 Phase 00 attached JavaScript directly to HTML with inline `onclick` attributes.
 That worked for tiny examples, but it mixed page structure and behavior.
+
+Phase 00 also changed DOM text directly, so DOM manipulation itself is not new.
+What changes here is where event behavior lives: HTML stops calling JavaScript
+functions directly, and JavaScript takes responsibility for listening to DOM
+events.
 
 This phase separates those roles:
 
